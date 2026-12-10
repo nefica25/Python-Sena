@@ -1,0 +1,335 @@
+{
+  "curso": "Python desde cero",
+  "centro": "Centro de Gestión y Desarrollo Agroindustrial de Arauca",
+  "instructor": "Néstor Figueroa Cardona",
+  "red": "Informática, Diseño y Desarrollo de Software",
+  "horas": 20,
+  "puntos_por_ejercicio": 10,
+  "puntos_por_pregunta": 2,
+  "porcentaje_aprobacion": 70,
+  "dias": [
+    {
+      "numero": 1,
+      "titulo": "Primeros pasos",
+      "tema": "Variables, tipos de datos, input(), operadores y f-strings",
+      "ejercicios": [
+        {
+          "codigo": "d1e1",
+          "nivel": "Básico",
+          "titulo": "Saludo personalizado",
+          "enunciado": "Pide el nombre y la ciudad del aprendiz. Muestra el mensaje: Hola, NOMBRE de CIUDAD. ¡Bienvenido al curso de Python!",
+          "ejemplo": "Nombre: Ana\nCiudad: Arauca\nHola, Ana de Arauca. ¡Bienvenido al curso de Python!",
+          "pista": "Usa dos input() y una f-string con las dos variables.",
+          "pruebas": [
+            {"nombre": "Ana de Arauca", "entradas": ["Ana", "Arauca"], "contiene": ["hola", "ana de arauca"]},
+            {"nombre": "Luis de Saravena", "entradas": ["Luis", "Saravena"], "contiene": ["hola", "luis de saravena"]}
+          ]
+        },
+        {
+          "codigo": "d1e2",
+          "nivel": "Intermedio",
+          "titulo": "Área y perímetro de una bodega",
+          "enunciado": "Pide el largo y el ancho de una bodega en metros (pueden tener decimales). Muestra el área (largo × ancho) y el perímetro (2 × largo + 2 × ancho).",
+          "ejemplo": "Largo (m): 4.5\nAncho (m): 2\nÁrea: 9.0 m²\nPerímetro: 13.0 m",
+          "pista": "Convierte con float() para aceptar decimales.",
+          "pruebas": [
+            {"nombre": "4.5 × 2", "entradas": ["4.5", "2"], "contiene": ["9.0", "13.0"]},
+            {"nombre": "2.5 × 3", "entradas": ["2.5", "3"], "contiene": ["7.5", "11.0"]}
+          ]
+        },
+        {
+          "codigo": "d1e3",
+          "nivel": "Avanzado",
+          "titulo": "Tiempo de despacho",
+          "enunciado": "Pide el tiempo total de un despacho en minutos (número entero) y muéstralo en horas y minutos con el formato: N horas y M minutos.",
+          "ejemplo": "Minutos totales: 135\n2 horas y 15 minutos",
+          "pista": "// da la división entera y % el residuo.",
+          "pruebas": [
+            {"nombre": "135 minutos", "entradas": ["135"], "contiene": ["2 horas y 15 minutos"], "codigo_contiene": ["//", "%"]},
+            {"nombre": "59 minutos", "entradas": ["59"], "contiene": ["0 horas y 59 minutos"]},
+            {"nombre": "600 minutos", "entradas": ["600"], "contiene": ["10 horas y 0 minutos"]}
+          ]
+        }
+      ],
+      "quiz": [
+        {"pregunta": "¿Qué muestra print(type(3.5))?", "codigo": "", "opciones": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "Error"], "respuesta": 1},
+        {"pregunta": "¿Qué tipo de dato devuelve input()?", "codigo": "", "opciones": ["int", "float", "str", "Depende de lo que escriba el usuario"], "respuesta": 2},
+        {"pregunta": "¿Qué imprime este código?", "codigo": "x = 7\nprint(x // 2, x % 2)", "opciones": ["3.5 1", "3 1", "3 0", "3.5 0"], "respuesta": 1},
+        {"pregunta": "¿Cuál es un nombre de variable válido?", "codigo": "", "opciones": ["2precio", "precio total", "precio_total", "precio-total"], "respuesta": 2},
+        {"pregunta": "¿Qué imprime print(f\"Hola {nombre}\") si nombre = \"Ana\"?", "codigo": "", "opciones": ["Hola {nombre}", "Hola Ana", "Hola nombre", "Error"], "respuesta": 1}
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Decisiones y ciclos",
+      "tema": "if / elif / else, operadores lógicos, while, for y range()",
+      "ejercicios": [
+        {
+          "codigo": "d2e1",
+          "nivel": "Básico",
+          "titulo": "Par o impar",
+          "enunciado": "Pide un número entero y muestra si es par o impar con el formato: N es par / N es impar.",
+          "ejemplo": "Número: 17\n17 es impar",
+          "pista": "Un número es par si numero % 2 == 0.",
+          "pruebas": [
+            {"nombre": "8 es par", "entradas": ["8"], "contiene": ["8 es par"], "no_contiene": ["impar"]},
+            {"nombre": "17 es impar", "entradas": ["17"], "contiene": ["17 es impar"]},
+            {"nombre": "0 es par", "entradas": ["0"], "contiene": ["0 es par"], "no_contiene": ["impar"]}
+          ]
+        },
+        {
+          "codigo": "d2e2",
+          "nivel": "Intermedio",
+          "titulo": "Clasificar una nota",
+          "enunciado": "Pide una nota de 0 a 5 (puede tener decimales). Si está fuera de ese rango muestra «Nota inválida»; si es 3.0 o más, «Aprobado»; si no, «No aprobado».",
+          "ejemplo": "Nota: 2.9\nNo aprobado",
+          "pista": "Revisa primero el caso inválido con: nota < 0 or nota > 5.",
+          "pruebas": [
+            {"nombre": "4.5 aprueba", "entradas": ["4.5"], "contiene": ["aprobado"], "no_contiene": ["no aprobado", "invalida"]},
+            {"nombre": "3.0 aprueba", "entradas": ["3.0"], "contiene": ["aprobado"], "no_contiene": ["no aprobado"]},
+            {"nombre": "2.9 no aprueba", "entradas": ["2.9"], "contiene": ["no aprobado"]},
+            {"nombre": "7 es inválida", "entradas": ["7"], "contiene": ["nota invalida"]},
+            {"nombre": "-1 es inválida", "entradas": ["-1"], "contiene": ["nota invalida"]}
+          ]
+        },
+        {
+          "codigo": "d2e3",
+          "nivel": "Avanzado",
+          "titulo": "Sumar hasta que escriba 0",
+          "enunciado": "Pide números enteros uno tras otro hasta que el usuario escriba 0. Al final muestra «Cantidad: N» (sin contar el 0) y «Suma: S».",
+          "ejemplo": "Número (0 para terminar): 10\nNúmero (0 para terminar): 25\nNúmero (0 para terminar): 5\nNúmero (0 para terminar): 0\nCantidad: 3\nSuma: 40",
+          "pista": "Usa while True y break cuando llegue el 0.",
+          "pruebas": [
+            {"nombre": "10, 25, 5", "entradas": ["10", "25", "5", "0"], "contiene": ["cantidad: 3", "suma: 40"], "codigo_contiene": ["while"]},
+            {"nombre": "solo 0", "entradas": ["0"], "contiene": ["cantidad: 0", "suma: 0"]},
+            {"nombre": "con negativos", "entradas": ["7", "-2", "0"], "contiene": ["cantidad: 2", "suma: 5"]}
+          ]
+        }
+      ],
+      "quiz": [
+        {"pregunta": "¿Qué imprime este código?", "codigo": "x = 15\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")", "opciones": ["A", "B", "A y B", "C"], "respuesta": 0},
+        {"pregunta": "¿Qué números genera range(1, 5)?", "codigo": "", "opciones": ["1, 2, 3, 4, 5", "0, 1, 2, 3, 4", "1, 2, 3, 4", "2, 3, 4, 5"], "respuesta": 2},
+        {"pregunta": "¿Qué hace break dentro de un ciclo?", "codigo": "", "opciones": ["Reinicia el ciclo", "Sale del ciclo", "Salta a la siguiente vuelta", "Detiene todo el programa"], "respuesta": 1},
+        {"pregunta": "¿Cuál es el resultado de True and False?", "codigo": "", "opciones": ["True", "False", "None", "Error"], "respuesta": 1},
+        {"pregunta": "¿Qué pasa si en un while olvidamos aumentar el contador?", "codigo": "", "opciones": ["El programa no arranca", "El ciclo se repite sin fin", "Python lo aumenta solo", "Se ejecuta una vez"], "respuesta": 1}
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Listas y funciones",
+      "tema": "Listas, diccionarios, funciones con def, parámetros y return",
+      "ejercicios": [
+        {
+          "codigo": "d3e1",
+          "nivel": "Básico",
+          "titulo": "Lista de compras",
+          "enunciado": "Crea una lista vacía, pide 3 productos con un for y agrégalos con append(). Muestra la lista y la línea «Total de productos: N».",
+          "ejemplo": "Producto 1: leche\nProducto 2: pan\nProducto 3: café\nTu lista: ['leche', 'pan', 'café']\nTotal de productos: 3",
+          "pista": "len(lista) da la cantidad de elementos.",
+          "pruebas": [
+            {"nombre": "leche, pan, café", "entradas": ["leche", "pan", "café"], "contiene": ["leche", "pan", "cafe", "total de productos: 3"], "codigo_contiene": ["append", "for"]},
+            {"nombre": "arroz, sal, aceite", "entradas": ["arroz", "sal", "aceite"], "contiene": ["arroz", "sal", "aceite", "total de productos: 3"]}
+          ]
+        },
+        {
+          "codigo": "d3e2",
+          "nivel": "Intermedio",
+          "titulo": "Función precio con IVA",
+          "enunciado": "Escribe la función precio_con_iva(precio, tasa=0.19) que devuelva (return) el precio con el IVA incluido. Luego pide un precio y muestra «Total con IVA: X».",
+          "ejemplo": "Precio: 10000\nTotal con IVA: 11900.0",
+          "pista": "El total es precio * (1 + tasa). La función debe usar return, no print.",
+          "pruebas": [
+            {
+              "nombre": "IVA del 19 %",
+              "entradas": ["10000"],
+              "contiene": [["11900", "11,900", "11.900"]],
+              "verificar": [
+                {"expr": "abs(precio_con_iva(10000) - 11900) < 0.01", "mensaje": "precio_con_iva(10000) debe devolver 11900"},
+                {"expr": "abs(precio_con_iva(25000) - 29750) < 0.01", "mensaje": "precio_con_iva(25000) debe devolver 29750"}
+              ]
+            },
+            {
+              "nombre": "Tasa del 5 %",
+              "entradas": ["20000"],
+              "verificar": [
+                {"expr": "abs(precio_con_iva(10000, 0.05) - 10500) < 0.01", "mensaje": "precio_con_iva(10000, 0.05) debe devolver 10500"}
+              ]
+            }
+          ]
+        },
+        {
+          "codigo": "d3e3",
+          "nivel": "Avanzado",
+          "titulo": "Buscar producto por código",
+          "enunciado": "Copia esta lista al inicio de tu programa:\n\ninventario = [\n    {\"codigo\": \"A01\", \"nombre\": \"Arroz\", \"stock\": 40},\n    {\"codigo\": \"A02\", \"nombre\": \"Aceite\", \"stock\": 8},\n    {\"codigo\": \"A03\", \"nombre\": \"Panela\", \"stock\": 3},\n]\n\nEscribe la función buscar(productos, codigo) que devuelva el diccionario del producto o None si no existe. Pide un código (acepta minúsculas) y muestra «NOMBRE: STOCK und» o «No existe».",
+          "ejemplo": "Código: a02\nAceite: 8 und",
+          "pista": "Usa .strip().upper() sobre lo que escriba el usuario y return dentro del for.",
+          "pruebas": [
+            {
+              "nombre": "A02 existe",
+              "entradas": ["A02"],
+              "contiene": ["aceite: 8"],
+              "verificar": [
+                {"expr": "buscar(inventario, 'A03')['nombre'] == 'Panela'", "mensaje": "buscar(inventario, 'A03') debe devolver el diccionario de Panela"},
+                {"expr": "buscar(inventario, 'X1') is None", "mensaje": "buscar(inventario, 'X1') debe devolver None"}
+              ]
+            },
+            {"nombre": "a01 en minúsculas", "entradas": ["a01"], "contiene": ["arroz: 40"]},
+            {"nombre": "Z99 no existe", "entradas": ["Z99"], "contiene": ["no existe"]}
+          ]
+        }
+      ],
+      "quiz": [
+        {"pregunta": "¿Qué imprime este código?", "codigo": "colores = [\"rojo\", \"azul\", \"verde\"]\nprint(colores[1])", "opciones": ["rojo", "azul", "verde", "Error"], "respuesta": 1},
+        {"pregunta": "¿Cómo se obtiene el precio de p = {\"precio\": 500}?", "codigo": "", "opciones": ["p.precio", "p[\"precio\"]", "p(precio)", "precio[p]"], "respuesta": 1},
+        {"pregunta": "¿Qué devuelve una función que no tiene return?", "codigo": "", "opciones": ["0", "\"\"", "None", "Error"], "respuesta": 2},
+        {"pregunta": "¿Qué imprime este código?", "codigo": "def sumar(a, b=5):\n    return a + b\nprint(sumar(3))", "opciones": ["3", "5", "8", "Error"], "respuesta": 2},
+        {"pregunta": "¿Qué método agrega un elemento al final de una lista?", "codigo": "", "opciones": ["add()", "push()", "append()", "insert_end()"], "respuesta": 2}
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Archivos y errores",
+      "tema": "try / except, archivos de texto, módulos os y csv",
+      "ejercicios": [
+        {
+          "codigo": "d4e1",
+          "nivel": "Básico",
+          "titulo": "División segura",
+          "enunciado": "Pide dos números y muestra «Resultado: X». Si el usuario escribe letras, muestra «Debes escribir números»; si el divisor es 0, «No se puede dividir entre cero». El programa nunca debe cerrarse con error.",
+          "ejemplo": "Dividendo: 10\nDivisor: 0\nNo se puede dividir entre cero",
+          "pista": "Un try con dos except: ValueError y ZeroDivisionError.",
+          "pruebas": [
+            {"nombre": "10 ÷ 4", "entradas": ["10", "4"], "contiene": ["2.5"]},
+            {"nombre": "Divisor cero", "entradas": ["10", "0"], "contiene": ["no se puede dividir entre cero"]},
+            {"nombre": "Letras", "entradas": ["diez", "2"], "contiene": ["debes escribir numeros"], "codigo_contiene": ["except"]}
+          ]
+        },
+        {
+          "codigo": "d4e2",
+          "nivel": "Intermedio",
+          "titulo": "Lista de asistentes en un archivo",
+          "enunciado": "Pide 3 nombres y guárdalos, uno por línea, en el archivo asistentes.txt usando el modo \"w\" (así el archivo empieza vacío). Después lee el archivo, muestra los nombres y la línea «Total en archivo: N» con la cantidad de líneas leídas.",
+          "ejemplo": "Nombre: Ana\nNombre: Luis\nNombre: Marta\nAna\nLuis\nMarta\nTotal en archivo: 3",
+          "pista": "Al escribir agrega \"\\n\" a cada nombre. Para contar, usa f.readlines() y len().",
+          "pruebas": [
+            {
+              "nombre": "Ana, Luis, Marta",
+              "entradas": ["Ana", "Luis", "Marta"],
+              "archivos": {"asistentes.txt": "Nombre viejo\n"},
+              "contiene": ["total en archivo: 3"],
+              "archivo": {"asistentes.txt": ["Ana", "Luis", "Marta"]},
+              "codigo_contiene": ["open("]
+            },
+            {"nombre": "Otros tres nombres", "entradas": ["Pedro", "Sofía", "Juan"], "contiene": ["pedro", "sofia", "juan", "total en archivo: 3"]}
+          ]
+        },
+        {
+          "codigo": "d4e3",
+          "nivel": "Avanzado",
+          "titulo": "Resumen del inventario CSV",
+          "enunciado": "Lee el archivo inventario.csv (columnas nombre,stock) con el módulo csv y muestra tres líneas: «Productos: N», «Unidades: U» (suma del stock) y «Stock bajo: …» con los nombres de los productos con menos de 10 unidades, separados por coma y espacio. Si el archivo no existe, muestra «No existe el archivo».",
+          "ejemplo": "Productos: 3\nUnidades: 57\nStock bajo: Azucar",
+          "pista": "csv.DictReader lee cada fila como diccionario; el stock llega como texto: usa int(). \", \".join(lista) une los nombres.",
+          "pruebas": [
+            {"nombre": "Tres productos", "archivos": {"inventario.csv": "nombre,stock\nArroz,20\nSal,30\nAzucar,7\n"}, "contiene": ["productos: 3", "unidades: 57", "stock bajo: azucar"], "codigo_contiene": ["csv"]},
+            {"nombre": "Cuatro productos", "archivos": {"inventario.csv": "nombre,stock\nPanela,3\nAceite,8\nCafe,12\nFrijol,15\n"}, "contiene": ["productos: 4", "unidades: 38", "stock bajo: panela, aceite"]},
+            {"nombre": "Sin archivo", "contiene": ["no existe el archivo"]}
+          ]
+        }
+      ],
+      "quiz": [
+        {"pregunta": "¿Qué error lanza int(\"diez\")?", "codigo": "", "opciones": ["TypeError", "ValueError", "NameError", "SyntaxError"], "respuesta": 1},
+        {"pregunta": "¿Qué hace el modo \"w\" en open()?", "codigo": "", "opciones": ["Lee el archivo", "Agrega al final", "Crea o sobrescribe el archivo", "Borra el archivo"], "respuesta": 2},
+        {"pregunta": "¿Por qué se usa with open(...)?", "codigo": "", "opciones": ["Abre más rápido", "Cierra el archivo automáticamente", "Es obligatorio en Python", "Permite abrir varios a la vez"], "respuesta": 1},
+        {"pregunta": "Al leer un CSV con DictReader, ¿de qué tipo es el stock \"20\"?", "codigo": "", "opciones": ["int", "float", "str", "bool"], "respuesta": 2},
+        {"pregunta": "¿Qué imprime este código?", "codigo": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"No se puede\")", "opciones": ["0", "Infinito", "No se puede", "Error y se cierra"], "respuesta": 2}
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "APIs y Postman",
+      "tema": "Peticiones GET y POST con requests, JSON y códigos de estado",
+      "nota": "En la plataforma las APIs se simulan: el calificador responde con datos fijos para revisar que tu programa haga la petición correcta y lea bien el JSON. Prueba antes la petición real en Postman y en VS Code.",
+      "ejercicios": [
+        {
+          "codigo": "d5e1",
+          "nivel": "Básico",
+          "titulo": "Clima actual",
+          "enunciado": "Pide la latitud y la longitud de un lugar. Consulta https://api.open-meteo.com/v1/forecast con requests.get, enviando en params latitude, longitude y current=\"temperature_2m\". Muestra «Temperatura: X °C» con el valor de r.json()[\"current\"][\"temperature_2m\"].",
+          "ejemplo": "Latitud: 7.08\nLongitud: -70.76\nTemperatura: 31.4 °C",
+          "pista": "params = {\"latitude\": lat, \"longitude\": lon, \"current\": \"temperature_2m\"}",
+          "pruebas": [
+            {
+              "nombre": "Arauca",
+              "entradas": ["7.08", "-70.76"],
+              "simulaciones": [{"metodo": "GET", "url": "api.open-meteo.com/v1/forecast", "cuerpo": {"latitude": 7.08, "longitude": -70.76, "current": {"time": "2026-12-10T15:00", "temperature_2m": 31.4}}}],
+              "contiene": ["temperatura: 31.4"],
+              "codigo_contiene": ["requests.get"],
+              "verificar": [
+                {"expr": "len(_req.calls) > 0 and str(_req.calls[-1]['params'].get('latitude')) == '7.08'", "mensaje": "La petición debe enviar latitude en params"},
+                {"expr": "len(_req.calls) > 0 and 'temperature_2m' in str(_req.calls[-1]['params'].get('current'))", "mensaje": "La petición debe pedir current=temperature_2m"}
+              ]
+            },
+            {
+              "nombre": "Otro lugar",
+              "entradas": ["6.46", "-71.73"],
+              "simulaciones": [{"metodo": "GET", "url": "api.open-meteo.com/v1/forecast", "cuerpo": {"latitude": 6.46, "longitude": -71.73, "current": {"time": "2026-12-10T15:00", "temperature_2m": 24.1}}}],
+              "contiene": ["temperatura: 24.1"]
+            }
+          ]
+        },
+        {
+          "codigo": "d5e2",
+          "nivel": "Intermedio",
+          "titulo": "Conversor con la tasa del día",
+          "enunciado": "Pide una cantidad en pesos colombianos. Consulta https://open.er-api.com/v6/latest/COP y, con las tasas de r.json()[\"rates\"], muestra «USD X» y «EUR Y» con dos decimales.",
+          "ejemplo": "Pesos: 1000000\nUSD 250.00\nEUR 220.00",
+          "pista": "f\"USD {pesos * tasas['USD']:.2f}\"",
+          "pruebas": [
+            {
+              "nombre": "Un millón de pesos",
+              "entradas": ["1000000"],
+              "simulaciones": [{"metodo": "GET", "url": "open.er-api.com/v6/latest/COP", "cuerpo": {"result": "success", "base_code": "COP", "rates": {"COP": 1, "USD": 0.00025, "EUR": 0.00022}}}],
+              "contiene": [["usd 250.00", "usd 250,00"], ["eur 220.00", "eur 220,00"]]
+            },
+            {
+              "nombre": "Cuatro mil pesos",
+              "entradas": ["4000"],
+              "simulaciones": [{"metodo": "GET", "url": "open.er-api.com/v6/latest/COP", "cuerpo": {"result": "success", "base_code": "COP", "rates": {"COP": 1, "USD": 0.00025, "EUR": 0.00022}}}],
+              "contiene": [["usd 1.00", "usd 1,00"], ["eur 0.88", "eur 0,88"]]
+            }
+          ]
+        },
+        {
+          "codigo": "d5e3",
+          "nivel": "Avanzado",
+          "titulo": "Crear una tarea con POST",
+          "enunciado": "Pide el título de una tarea y envíala con requests.post a https://jsonplaceholder.typicode.com/todos usando json={\"title\": titulo, \"completed\": False, \"userId\": 1}. Muestra «Código: X» con r.status_code e «Id: Y» con el id que devuelve la API. Si no hay conexión, muestra «No se pudo conectar» (usa try / except requests.exceptions.RequestException).",
+          "ejemplo": "Título: Estudiar APIs\nCódigo: 201\nId: 201",
+          "pista": "r = requests.post(url, json=nueva, timeout=10)",
+          "pruebas": [
+            {
+              "nombre": "Crear tarea",
+              "entradas": ["Estudiar APIs"],
+              "simulaciones": [{"metodo": "POST", "url": "jsonplaceholder.typicode.com/todos", "status": 201, "cuerpo": {"title": "Estudiar APIs", "completed": false, "userId": 1, "id": 201}}],
+              "contiene": ["codigo: 201", "id: 201"],
+              "verificar": [
+                {"expr": "len(_req.calls) > 0 and _req.calls[-1]['method'] == 'POST'", "mensaje": "Debe usar requests.post"},
+                {"expr": "len(_req.calls) > 0 and isinstance(_req.calls[-1]['json'], dict) and _req.calls[-1]['json'].get('title') == 'Estudiar APIs'", "mensaje": "El JSON enviado debe llevar el título que escribió el usuario"}
+              ]
+            },
+            {"nombre": "Sin conexión", "entradas": ["Repasar"], "contiene": ["no se pudo conectar"]}
+          ]
+        }
+      ],
+      "quiz": [
+        {"pregunta": "¿Qué método HTTP se usa para consultar datos sin modificarlos?", "codigo": "", "opciones": ["POST", "GET", "DELETE", "PUT"], "respuesta": 1},
+        {"pregunta": "¿Qué código de estado indica que un recurso se creó?", "codigo": "", "opciones": ["200", "201", "404", "500"], "respuesta": 1},
+        {"pregunta": "¿Qué devuelve r.json() en requests?", "codigo": "", "opciones": ["Un texto sin formato", "Un diccionario o lista de Python", "Un archivo .json", "El código de estado"], "respuesta": 1},
+        {"pregunta": "En Postman, ¿dónde se escribe el JSON que se envía en un POST?", "codigo": "", "opciones": ["En Params", "En Headers", "En Body › raw › JSON", "En la URL"], "respuesta": 2},
+        {"pregunta": "¿Qué imprime este código?", "codigo": "datos = {\"current\": {\"temperature_2m\": 31.4}}\nprint(datos[\"current\"][\"temperature_2m\"])", "opciones": ["current", "31.4", "{'temperature_2m': 31.4}", "Error"], "respuesta": 1}
+      ]
+    }
+  ]
+}
